@@ -264,27 +264,118 @@ function initSurpriseButton() {
   resize();
 }
 
-/* ==================================
-   4. MUSIC TOGGLE
-   ================================== */
-function initMusicToggle() {
-  const btn = document.getElementById('music-toggle');
-  const icon = document.getElementById('music-icon');
-  const audio = document.getElementById('bday-music');
-  let isPlaying = false;
+// ---- DOM READY ----
+document.addEventListener('DOMContentLoaded', () => {
+  initConfetti();
+  initScrollAnimations();
+  initSurpriseButton();
+  initMusicToggle();
+  initReelPlayer();
+});
 
-  btn.addEventListener('click', () => {
-    if (isPlaying) {
-      audio.pause();
-      btn.classList.remove('playing');
-      icon.textContent = '🎵';
-    } else {
-      audio.play().catch(() => {
-        // Autoplay blocked — ignore silently
-      });
-      btn.classList.add('playing');
-      icon.textContent = '🔊';
+/* ==================================
+   5. REEL PLAYER (Aesthetic Edit Modal)
+   ================================== */
+function initReelPlayer() {
+  const openBtn = document.getElementById('open-reel-btn');
+  const modal = document.getElementById('reel-modal');
+  const closeBtn = document.getElementById('close-reel-btn');
+  const backdrop = document.getElementById('close-reel-backdrop');
+  const audio = document.getElementById('bday-music');
+  const slides = document.querySelectorAll('.reel-slide');
+  const flash = document.getElementById('reel-flash');
+  const subText = document.getElementById('reel-subtitle-text');
+  const progressFill = document.getElementById('reel-progress-fill');
+
+  let currentSlide = 0;
+  let reelInterval = null;
+  let animFrame = null;
+
+  const SUBTITLES = [
+    "Sunlight & Grace ☀️✨",
+    "Glow Like Gold 💛💫",
+    "Serene Vibes & Smiles 🌸",
+    "Elegance in Every Moment 💖",
+    "Pure Royalty 👑✨"
+  ];
+
+  function triggerBeatFlash() {
+    flash.classList.remove('flash');
+    void flash.offsetWidth; // trigger reflow
+    flash.classList.add('flash');
+  }
+
+  function nextSlide() {
+    slides[currentSlide].classList.remove('active');
+    currentSlide = (currentSlide + 1) % slides.length;
+    slides[currentSlide].classList.add('active');
+
+    // Subtitle update
+    subText.textContent = SUBTITLES[currentSlide];
+
+    // Trigger flash beat on slide transition
+    triggerBeatFlash();
+  }
+
+  function updateProgress() {
+    if (audio && !audio.paused && audio.duration) {
+      const progress = (audio.currentTime / audio.duration) * 100;
+      progressFill.style.width = `${progress}%`;
     }
-    isPlaying = !isPlaying;
-  });
+    if (!modal.classList.contains('hidden')) {
+      animFrame = requestAnimationFrame(updateProgress);
+    }
+  }
+
+  function startReel() {
+    modal.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+
+    // Play music from audio/music.mp3
+    if (audio) {
+      audio.currentTime = 0;
+      audio.play().catch(() => {});
+      const musicBtn = document.getElementById('music-toggle');
+      const musicIcon = document.getElementById('music-icon');
+      if (musicBtn && musicIcon) {
+        musicBtn.classList.add('playing');
+        musicIcon.textContent = '🔊';
+      }
+    }
+
+    // Reset slide states
+    slides.forEach(s => s.classList.remove('active'));
+    currentSlide = 0;
+    slides[0].classList.add('active');
+    subText.textContent = SUBTITLES[0];
+    triggerBeatFlash();
+
+    // Beat synced transitions (every 2.4s fast cut pace)
+    clearInterval(reelInterval);
+    reelInterval = setInterval(nextSlide, 2400);
+
+    cancelAnimationFrame(animFrame);
+    updateProgress();
+  }
+
+  function stopReel() {
+    modal.classList.add('hidden');
+    document.body.style.overflow = '';
+    clearInterval(reelInterval);
+    cancelAnimationFrame(animFrame);
+
+    if (audio) {
+      audio.pause();
+      const musicBtn = document.getElementById('music-toggle');
+      const musicIcon = document.getElementById('music-icon');
+      if (musicBtn && musicIcon) {
+        musicBtn.classList.remove('playing');
+        musicIcon.textContent = '🎵';
+      }
+    }
+  }
+
+  if (openBtn) openBtn.addEventListener('click', startReel);
+  if (closeBtn) closeBtn.addEventListener('click', stopReel);
+  if (backdrop) backdrop.addEventListener('click', stopReel);
 }
