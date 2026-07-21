@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Dimple! 🎂</title>
+  <meta name="description" content="A special birthday page made with love for Dimple" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Background Music -->
+  <audio id="bday-music" loop>
+    <source src="audio/music.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Music Toggle -->
+  <button id="music-toggle" class="music-btn" aria-label="Toggle music">
+    <span class="music-icon" id="music-icon">🎵</span>
+  </button>
+
+  <!-- ============ SECTION 1: LANDING ============ -->
+  <section id="landing" class="section landing">
+    <canvas id="confetti-canvas"></canvas>
+    <div class="landing-content">
+      <div class="sparkle sparkle-1">✨</div>
+      <div class="sparkle sparkle-2">🌸</div>
+      <div class="sparkle sparkle-3">💖</div>
+      <div class="sparkle sparkle-4">✨</div>
+      <div class="cake-emoji">🎂</div>
+      <h1 class="hero-title">
+        <span class="line line-1">Happy Birthday</span>
+        <span class="line line-2 name-glow">Dimple!</span>
+      </h1>
+      <p class="hero-sub">Wishing you a day as beautiful as your smile 💗</p>
+      <div class="balloon-cluster">
+        <div class="balloon balloon-1">🎈</div>
+        <div class="balloon balloon-2">🎈</div>
+        <div class="balloon balloon-3">🎈</div>
+      </div>
+    </div>
+    <a href="#memories" class="scroll-arrow" aria-label="Scroll down">
+      <span class="arrow-text">Scroll Down</span>
+      <span class="arrow-icon">⌄</span>
+    </a>
+  </section>
+
+  <!-- ============ SECTION 2: MEMORY JOURNEY ============ -->
+  <section id="memories" class="section memories-section">
+    <h2 class="section-title fade-in">Our Memory Lane 🌷</h2>
+    <p class="section-subtitle fade-in">A little journey through our favourite moments together</p>
+
+    <div class="timeline">
+      <!-- Memory 1: See/Hear/Speak no evil -->
+      <div class="timeline-item fade-slide" data-side="left">
+        <div class="timeline-dot"></div>
+        <div class="memory-card">
+          <div class="memory-photo">
+            <img src="images/memory1.jpg" alt="See no evil, hear no evil, speak no evil" loading="lazy" />
+          </div>
+          <div class="memory-text">
+            <h3>See No Evil, Hear No Evil, Speak No Evil 🙈🙉🙊</h3>
+            <p>The OG trio! This iconic pose on the rooftop says it all — we were born to be goofy together. Pure childhood gold!</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Memory 2: With Mummy -->
+      <div class="timeline-item fade-slide" data-side="right">
+        <div class="timeline-dot"></div>
+        <div class="memory-card">
+          <div class="memory-photo">
+            <img src="images/memory2.jpg" alt="Dimple with Mummy" loading="lazy" />
+          </div>
+          <div class="memory-text">
+            <h3>Like Mother, Like Daughter 👩‍👧💛</h3>
+            <p>Looking absolutely gorgeous in that sunshine yellow! Standing tall with Mummy — the elegance clearly runs in the family.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Memory 3: Caves group photo -->
+      <div class="timeline-item fade-slide" data-side="left">
+        <div class="timeline-dot"></div>
+        <div class="memory-card">
+          <div class="memory-photo">
+            <img src="images/memory3.jpg" alt="Family at the caves" loading="lazy" />
+          </div>
+          <div class="memory-text">
+            <h3>The Cave Explorers 🏛️✨</h3>
+            <p>That amazing family trip to the ancient caves! Everyone together, matching vibes, making memories that will last a lifetime.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Memory 4: Big family selfie -->
+      <div class="timeline-item fade-slide" data-side="right">
+        <div class="timeline-dot"></div>
+        <div class="memory-card">
+          <div class="memory-photo">
+            <img src="images/memory4.jpg" alt="Big family selfie" loading="lazy" />
+          </div>
+          <div class="memory-text">
+            <h3>The Whole Gang Together! 📸👨‍👩‍👧‍👦</h3>
+            <p>Nothing beats a massive family selfie on those grand steps. So many smiling faces, so much love in one frame!</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Memory 5: Another family selfie -->
+      <div class="timeline-item fade-slide" data-side="left">
+        <div class="timeline-dot"></div>
+        <div class="memory-card">
+          <div class="memory-photo">
+            <img src="images/memory5.jpg" alt="Family group photo" loading="lazy" />
+          </div>
+          <div class="memory-text">
+            <h3>One More Click — Because One Is Never Enough! 🤳💕</h3>
+            <p>We always need that second take! Same spot, same love, slightly different chaos. That's just how our family rolls!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 2.5: BEAUTY GALLERY & REEL PLAYER ============ -->
+  <section id="beauty" class="section beauty-section">
+    <h2 class="section-title fade-in">Beauty 💫</h2>
+    <p class="section-subtitle fade-in">Tap to watch Dimple's special birthday aesthetic reel ✨</p>
+
+    <!-- Iconic Outer Thumbnail Card -->
+    <div class="reel-thumb-card fade-in" id="open-reel-btn">
+      <div class="reel-thumb-photo">
+        <img src="images/beauty1.jpg" alt="Dimple Beauty Thumbnail" />
+        <div class="reel-overlay-gradient"></div>
+        <div class="play-btn-circle">
+          <span class="play-icon">▶</span>
+        </div>
+        <div class="reel-badge">
+          <span class="reel-sparkle">✨</span> Watch Aesthetic Edit
+        </div>
+      </div>
+      <div class="reel-thumb-info">
+        <h3>Dimple's Golden Moments 💛</h3>
+        <p>A high-energy, beat-synced slideshow edit created with love</p>
+      </div>
+    </div>
+
+    <!-- Fullscreen Reel Edit Modal Player -->
+    <div id="reel-modal" class="reel-modal hidden">
+      <div class="reel-modal-backdrop" id="close-reel-backdrop"></div>
+      <div class="reel-container">
+        <button id="close-reel-btn" class="close-reel-btn" aria-label="Close Reel">✕</button>
+
+        <!-- Dynamic Beat & Ken Burns Slideshow -->
+        <div class="reel-stage" id="reel-stage">
+          <img src="images/beauty1.jpg" class="reel-slide active zoom-1" alt="Beauty 1" />
+          <img src="images/beauty2.jpg" class="reel-slide" alt="Beauty 2" />
+          <img src="images/beauty3.jpg" class="reel-slide" alt="Beauty 3" />
+          <img src="images/beauty4.jpg" class="reel-slide" alt="Beauty 4" />
+          <img src="images/beauty5.jpg" class="reel-slide" alt="Beauty 5" />
+          
+          <div class="reel-flash-overlay" id="reel-flash"></div>
+          
+          <div class="reel-subtitles">
+            <span id="reel-subtitle-text">Sunlight & Grace ☀️</span>
+          </div>
+
+          <div class="reel-progress-bar">
+            <div class="reel-progress-fill" id="reel-progress-fill"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 3: SURPRISE BUTTON ============ -->
+  <section id="surprise" class="section surprise-section">
+    <canvas id="surprise-confetti-canvas"></canvas>
+    <div class="surprise-content">
+      <h2 class="section-title fade-in">One More Thing… 🤫</h2>
+      <button id="surprise-btn" class="surprise-btn fade-in">
+        <span class="btn-text">Click for a Surprise 🎁</span>
+        <span class="btn-glow"></span>
+      </button>
+      <div id="surprise-message" class="surprise-message hidden">
+        <div class="message-card">
+          <span class="big-heart">💗</span>
+          <h3>My dearest Didi,</h3>
+          <p>
+            You know, your name is <strong>Dimple</strong>.
+          </p>
+          <p>
+            A dimple appears when someone smiles, but you have something even more special—you make <strong>everyone around you smile</strong>.
+          </p>
+          <p>
+            Your kindness, your warmth, and your beautiful heart compel people to smile, as if they're showing their own dimples. In a way, your name doesn't just describe you; it describes the happiness you spread wherever you go.
+          </p>
+          <p>
+            Keep being the reason behind so many smiles, because the world becomes a happier place whenever you're around.
+          </p>
+          <p class="signature">Happy Birthday, Didi! ❤️</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 4: FOOTER ============ -->
+  <footer id="footer" class="section footer-section">
+    <div class="footer-content fade-in">
+      <div class="floating-hearts">
+        <span class="float-heart fh-1">💖</span>
+        <span class="float-heart fh-2">🩷</span>
+        <span class="float-heart fh-3">💗</span>
+        <span class="float-heart fh-4">🌸</span>
+        <span class="float-heart fh-5">💖</span>
+      </div>
+      <p class="footer-text">Made with <span class="heart-beat">❤️</span> by <strong>Ankit</strong></p>
+      <p class="footer-year">Happy Birthday Dimple — 2026 🎂</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
