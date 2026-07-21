@@ -1121,7 +1121,8 @@ body {
 .fade-in {
   opacity: 0;
   transform: translateY(30px);
-  transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out);
+  transition: opacity 0.9s cubic-bezier(0.445, 0.05, 0.55, 0.95), transform 0.9s cubic-bezier(0.445, 0.05, 0.55, 0.95);
+  transition-delay: 0.08s;
 }
 
 .fade-in.visible {
@@ -1131,7 +1132,8 @@ body {
 
 .fade-slide {
   opacity: 0;
-  transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out);
+  transition: opacity 0.9s cubic-bezier(0.445, 0.05, 0.55, 0.95), transform 0.9s cubic-bezier(0.445, 0.05, 0.55, 0.95);
+  transition-delay: 0.08s;
 }
 
 .fade-slide[data-side="left"] {
