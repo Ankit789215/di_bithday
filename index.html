@@ -125,51 +125,79 @@
     </div>
   </section>
 
-  <!-- ============ SECTION 2.5: BEAUTY GALLERY & REEL PLAYER ============ -->
+  <!-- ============ SECTION 2.5: BEAUTY GALLERY & CINEMATIC FILM PLAYER ============ -->
   <section id="beauty" class="section beauty-section">
     <h2 class="section-title fade-in">Beauty 💫</h2>
-    <p class="section-subtitle fade-in">Tap to watch Dimple's special birthday aesthetic reel ✨</p>
+    <p class="section-subtitle fade-in">Experience Dimple's Cinematic Birthday Film ✨</p>
 
     <!-- Iconic Outer Thumbnail Card -->
-    <div class="reel-thumb-card fade-in" id="open-reel-btn">
-      <div class="reel-thumb-photo">
+    <div class="film-thumb-card fade-in" id="open-film-btn">
+      <div class="film-thumb-photo">
         <img src="images/beauty1.jpg" alt="Dimple Beauty Thumbnail" />
-        <div class="reel-overlay-gradient"></div>
+        <div class="film-overlay-gradient"></div>
         <div class="play-btn-circle">
           <span class="play-icon">▶</span>
         </div>
-        <div class="reel-badge">
-          <span class="reel-sparkle">✨</span> Watch Aesthetic Edit
+        <div class="film-badge">
+          <span class="film-sparkle">🎬</span> Play Cinematic Film
         </div>
       </div>
-      <div class="reel-thumb-info">
-        <h3>Dimple's Golden Moments 💛</h3>
-        <p>A high-energy, beat-synced slideshow edit created with love</p>
+      <div class="film-thumb-info">
+        <h3>Dimple — My Dearest Didi ❤️</h3>
+        <p>A 4K-style cinematic film tribute with parallax, light leaks & poetry</p>
       </div>
     </div>
 
-    <!-- Fullscreen Reel Edit Modal Player -->
-    <div id="reel-modal" class="reel-modal hidden">
-      <div class="reel-modal-backdrop" id="close-reel-backdrop"></div>
-      <div class="reel-container">
-        <button id="close-reel-btn" class="close-reel-btn" aria-label="Close Reel">✕</button>
+    <!-- Fullscreen Film Player Modal -->
+    <div id="film-modal" class="film-modal hidden">
+      <div class="film-modal-backdrop" id="close-film-backdrop"></div>
+      <div class="film-container">
+        <button id="close-film-btn" class="close-film-btn" aria-label="Close Film">✕</button>
 
-        <!-- Dynamic Beat & Ken Burns Slideshow -->
-        <div class="reel-stage" id="reel-stage">
-          <img src="images/beauty1.jpg" class="reel-slide active zoom-1" alt="Beauty 1" />
-          <img src="images/beauty2.jpg" class="reel-slide" alt="Beauty 2" />
-          <img src="images/beauty3.jpg" class="reel-slide" alt="Beauty 3" />
-          <img src="images/beauty4.jpg" class="reel-slide" alt="Beauty 4" />
-          <img src="images/beauty5.jpg" class="reel-slide" alt="Beauty 5" />
-          
-          <div class="reel-flash-overlay" id="reel-flash"></div>
-          
-          <div class="reel-subtitles">
-            <span id="reel-subtitle-text">Sunlight & Grace ☀️</span>
+        <!-- Cinematic Film Stage -->
+        <div class="film-stage" id="film-stage">
+          <!-- Canvas for Bokeh & Golden Particles/Fireworks -->
+          <canvas id="film-particles-canvas"></canvas>
+
+          <!-- Light Leaks & Lens Flare Effects -->
+          <div class="film-light-leak" id="film-light-leak"></div>
+          <div class="film-vignette"></div>
+
+          <!-- Photo Layers with 3D Parallax Motion -->
+          <div class="film-photo-layer" id="film-photo-container">
+            <img src="images/beauty1.jpg" class="film-slide active parallax-1" alt="Dimple Beauty 1" />
+            <img src="images/beauty2.jpg" class="film-slide parallax-2" alt="Dimple Beauty 2" />
+            <img src="images/beauty3.jpg" class="film-slide parallax-3" alt="Dimple Beauty 3" />
+            <img src="images/beauty4.jpg" class="film-slide parallax-4" alt="Dimple Beauty 4" />
+            <img src="images/beauty5.jpg" class="film-slide parallax-5" alt="Dimple Beauty 5" />
           </div>
 
-          <div class="reel-progress-bar">
-            <div class="reel-progress-fill" id="reel-progress-fill"></div>
+          <!-- Black Screen Opening Overlay -->
+          <div class="film-title-overlay" id="film-intro-overlay">
+            <div class="intro-title-box" id="intro-title-box">
+              <h1 class="intro-title-main" id="intro-line1">Happy Birthday</h1>
+              <h2 class="intro-title-sub" id="intro-line2">My Dearest Didi ❤️</h2>
+            </div>
+          </div>
+
+          <!-- Dynamic Cinematic Subtitle / Poetry Overlay -->
+          <div class="film-poetry-overlay" id="film-poetry-overlay">
+            <div class="poetry-card glassmorphism-card" id="poetry-card">
+              <p id="poetry-text">My dearest Didi,</p>
+            </div>
+          </div>
+
+          <!-- Final Ending Overlay with Golden Fireworks -->
+          <div class="film-ending-overlay hidden" id="film-ending-overlay">
+            <div class="ending-content-box">
+              <p class="ending-quote" id="ending-quote-1">"Your name is Dimple...<br>but the real magic is that you make everyone else show theirs. ❤️"</p>
+              <h2 class="ending-title" id="ending-title-main">Happy Birthday, Didi.</h2>
+            </div>
+          </div>
+
+          <!-- Progress Bar -->
+          <div class="film-progress-bar">
+            <div class="film-progress-fill" id="film-progress-fill"></div>
           </div>
         </div>
       </div>
